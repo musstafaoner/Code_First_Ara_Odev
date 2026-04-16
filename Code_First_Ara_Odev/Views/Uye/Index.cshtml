@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Code_First_Ara_Odev.Models.Uye>
+
+@{
+    ViewData["Title"] = "Üye Yönetimi";
+}
+
+<div class="container mt-5" style="background-color: #121212; color: #e0e0e0; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.4);">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0" style="font-weight: 600; color: #ffffff;">Üye Yönetimi</h2>
+        <a asp-action="Ekle" class="btn btn-primary" style="background-color: #6366f1; border: none; padding: 10px 20px; border-radius: 8px;">+ Yeni Üye Ekle</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-dark" style="border-radius: 8px; overflow: hidden; margin-bottom: 0;">
+            <thead style="background-color: #1e1e1e;">
+                <tr>
+                    <th class="py-3">ID</th>
+                    <th class="py-3">Ad</th>
+                    <th class="py-3">Soyad</th>
+                    <th class="py-3">Telefon</th>
+                    <th class="py-3">Kayıt Tarihi</th>
+                    <th class="py-3">Açıklama</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-4" style="color: #888;">Henüz kayıtlı bir üye bulunmuyor.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr style="background-color: #1a1a1a; border-bottom: 1px solid #333;">
+                            <td class="align-middle">@item.Id</td>
+                            <td class="align-middle" style="font-weight: 500;">@item.UyeAdi</td>
+                            <td class="align-middle" style="font-weight: 500;">@item.UyeSoyadi</td>
+                            <td class="align-middle">@item.Telefon</td>
+                            <td class="align-middle">@item.KayitTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="align-middle">@(string.IsNullOrEmpty(item.Aciklama) ? "-" : item.Aciklama)</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

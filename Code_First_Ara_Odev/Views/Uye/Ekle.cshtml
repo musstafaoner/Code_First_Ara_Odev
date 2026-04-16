@@ -1,0 +1,37 @@
+﻿@model Code_First_Ara_Odev.Models.Uye
+
+@{
+    ViewData["Title"] = "Yeni Üye Ekle";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card" style="width: 100%; max-width: 600px; background-color: #1e1e1e; border: 1px solid #333; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.5);">
+        <div class="card-body p-5">
+            <h3 class="card-title text-center mb-4" style="color: #ffffff; font-weight: 600;">Yeni Üye Kaydı</h3>
+            
+            <form asp-action="Ekle" method="post">
+                <div class="mb-3">
+                    <label asp-for="UyeAdi" class="form-label" style="color: #a0a0a0; font-size: 0.9rem;">Ad</label>
+                    <input asp-for="UyeAdi" class="form-control bg-dark text-light border-secondary" style="border-radius: 8px;" placeholder="Üyenin adını girin" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="UyeSoyadi" class="form-label" style="color: #a0a0a0; font-size: 0.9rem;">Soyad</label>
+                    <input asp-for="UyeSoyadi" class="form-control bg-dark text-light border-secondary" style="border-radius: 8px;" placeholder="Üyenin soyadını girin" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Telefon" class="form-label" style="color: #a0a0a0; font-size: 0.9rem;">Telefon</label>
+                    <input asp-for="Telefon" class="form-control bg-dark text-light border-secondary" style="border-radius: 8px;" placeholder="05XX XXX XX XX" required />
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Aciklama" class="form-label" style="color: #a0a0a0; font-size: 0.9rem;">Açıklama (Opsiyonel)</label>
+                    <textarea asp-for="Aciklama" class="form-control bg-dark text-light border-secondary" style="border-radius: 8px;" rows="3" placeholder="Eklemek istediğiniz notlar..."></textarea>
+                </div>
+                
+                <div class="d-grid gap-3 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg" style="background-color: #6366f1; border: none; border-radius: 10px; font-weight: 500;">Kaydet</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg" style="border-radius: 10px; color: #b0b0b0; border-color: #444;">İptal ve Geri Dön</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
